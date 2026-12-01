@@ -476,6 +476,862 @@
   
 
   
+    
+    
+  
+
+  
+
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+
+  <section id="world-map" class="home-section wg-featurette   " style="padding: 0 0 0px 0;" >
+    <div class="container">
+      
+
+
+<div class="row featurette">
+  
+
+  
+  <div class="col-md-12">
+    
+
+
+  
+    
+  
+
+
+
+
+
+<div class="screening-map-wrapper">
+
+  <div class="screening-map-heading">
+    <div>
+      <h2>Where My Work Has Traveled</h2>
+      <p></p>
+    </div>
+    <div class="map-count">Loading...</div>
+  </div>
+
+  <div class="screening-map-filters">
+    <button class="map-filter active" data-filter="All">All</button>
+    <button class="map-filter" data-filter="Screening">Film Screenings</button>
+    <button class="map-filter" data-filter="Exhibition">Exhibitions</button>
+    <button class="map-filter" data-filter="Award">Awards</button>
+    <button class="map-filter" data-filter="Talk">Talks</button>
+    <button class="map-filter" data-filter="Research">Research</button>
+  </div>
+
+  <div class="screening-map-canvas"></div>
+
+  <div class="screening-map-legend">
+<div class="screening-map-legend">
+  <span><i class="legend-star screening">★</i> Film Screenings</span>
+  <span><i class="legend-star exhibition">★</i> Exhibitions</span>
+  <span><i class="legend-star award">★</i> Awards</span>
+  <span><i class="legend-star research">★</i> Research</span>
+  <span><i class="legend-star talk">★</i> Talks</span>
+</div>
+  </div>
+
+</div>
+
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+
+ 
+
+.screening-map-wrapper {
+  width: 100%;
+  margin: 40px 0;
+  color: #000000;
+}
+
+.screening-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.screening-map-heading h2 {
+  margin: 0 0 7px;
+  font-size: 1.65rem;
+  color: #000000;
+}
+
+.screening-map-heading p {
+  margin: 0;
+  color: #000000;
+  font-size: 0.92rem;
+}
+
+.screening-map-wrapper .map-count {
+  font-size: 0.84rem;
+  color: #A49BAD;
+}
+
+ 
+
+.screening-map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.screening-map-filters .map-filter {
+  padding: 7px 17px;
+  border: 1px solid #E9E4EF;
+  border-radius: 30px;
+  background: #FFFFFF;
+  color: #000000;
+  cursor: pointer;
+  font-size: 0.83rem;
+  transition: all 0.25s ease;
+}
+
+.screening-map-filters .map-filter:hover {
+  background: #f0f3fa;
+}
+
+.screening-map-filters .map-filter.active {
+  background: #a2c2fc;
+  border-color: #b5bbd8;
+  color: #FFFFFF;
+}
+
+ 
+
+.screening-map-canvas {
+  width: 100%;
+  height: 540px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.screening-map-canvas.leaflet-container {
+  background: #FFFFFF;
+}
+
+ 
+
+ 
+
+.screening-star-marker {
+  background: transparent !important;
+  border: none !important;
+}
+.screening-star {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  opacity: 1;
+  cursor: pointer;
+
+   
+  text-shadow:
+    0 0 3px currentColor,
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 1px 3px rgba(30, 45, 100, 0.2);
+
+  transform: translateZ(0);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.screening-star:hover {
+  transform: scale(1.25);
+  filter: brightness(1.2);
+  text-shadow:
+    0 0 5px currentColor,
+    0 0 11px currentColor,
+    0 0 20px currentColor,
+    0 0 30px currentColor;
+}
+
+
+ 
+
+.screening-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 17px;
+  font-size: 0.82rem;
+  color: #898294;
+}
+
+.screening-map-legend span {
+  display: flex;
+  align-items: center;
+}
+
+.legend-star {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1;
+  margin-right: 7px;
+}
+
+.legend-star.screening {
+  color: #FFD044;
+  text-shadow: 0 0 5px #FFD044;
+}
+
+.legend-star.exhibition {
+  color: #FFB66D;
+  text-shadow: 0 0 5px #FFB66D;
+}
+
+.legend-star.award {
+  color: #F28F91;
+  text-shadow: 0 0 5px #F28F91;
+}
+
+.legend-star.research {
+  color: #B9A7F5;
+  text-shadow: 0 0 5px #B9A7F5;
+}
+
+.legend-star.talk {
+  color: #65D6D0;
+  text-shadow: 0 0 5px #65D6D0;
+}
+ 
+
+.map-event-popup {
+  min-width: 190px;
+  font-family: inherit !important;
+  color: #655C75;
+}
+
+.map-event-popup,
+.map-event-popup * {
+  font-family: inherit !important;
+  box-sizing: border-box;
+}
+
+.map-event-popup h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #655C75;
+  margin: 7px 0;
+  line-height: 1.45;
+}
+
+.map-event-popup p {
+  font-size: 0.84rem;
+  font-weight: 400;
+  margin: 6px 0;
+  line-height: 1.55;
+  color: #81798D;
+}
+
+.map-event-popup .popup-category {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #B9B0C8;
+}
+
+.map-event-popup a {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #A69BCB;
+  text-decoration: none;
+}
+
+.map-event-popup a:hover {
+  color: #E1AFC2;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(120, 100, 140, 0.12);
+  font-family: inherit !important;
+}
+
+.leaflet-popup-content {
+  font-family: inherit !important;
+  margin: 14px 18px;
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF;
+}
+
+ 
+
+@media (max-width: 600px) {
+
+  .screening-map-canvas {
+    height: 410px;
+    border-radius: 12px;
+  }
+
+  .screening-map-heading h2 {
+    font-size: 1.4rem;
+  }
+
+  .screening-map-filters {
+    gap: 6px;
+  }
+
+  .screening-map-filters .map-filter {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .screening-star {
+    font-size: 22px;
+  }
+
+}
+
+</style>
+
+<script>
+
+(function () {
+
+  
+  
+  
+
+  const allEvents = [{"city":"Moscow","country":"Russia","date":"2026-12-03","description":"FILM SCREENING · La Boheme Cinema International Film Festival, Moscow, Russia","full_description":"FILM SCREENING · La Boheme Cinema International Film Festival 2026, Moscow, Russia","image":"/ani/NARAKA-2.webp","image_alt":"La Boheme Cinema International Film Festival 2026","lat":55.7945,"lng":37.7995,"map":true,"type":"Screening","work":"Blood Mirror"},{"city":"Miami","country":"United States","date":"2026-11-21","description":"FILM SCREENING · Miami Beach Cinema Festival, Miami, FL","full_description":"FILM SCREENING · Miami Beach Cinema Festival, Miami, FL","image":"/ani/NARAKA-1.webp","image_alt":"Miami Beach Cinema Festival","lat":25.7617,"lng":-80.1918,"map":true,"title":"","type":"Screening","work":"Blood Mirror"},{"city":"Vancouver","country":"Canada","date":"2026-10-21","description":"AWARD · Best Animation Short, Vancouver Web Fest, Canada","full_description":"Best Animation Short, Vancouver Web Fest (Canadian Screen Award Qualifying)","image":"/awards/vwf.jpg","image_alt":"Vancouver Web Fest","lat":49.2827,"lng":-123.1207,"map":true,"title":"","type":"Award","work":"Blood Mirror"},{"city":"Itaiópolis, Santa Catarina","country":"Brazil","date":"2026-10-21","description":"FILM SCREENING · 3º Itaicine - Festival Internacional de Animação de Itaiópolis, Brazil","image":"/awards/blood-mirror-poster.jpg","image_alt":"Itaicine","lat":-26.338,"lng":-49.909,"map":true,"title":"","type":"Screening","work":"Blood Mirror"},{"city":"Taipei","country":"Taiwan","date":"2026-05-21","description":"EXHIBITION · Young Designers' Exhibition (YODEX), Taipei, Taiwan","full_description":"EXHIBITION · Young Designers' Exhibition (YODEX), Taipei, Taiwan","image":"/awards/yodex.jpg","image_alt":"Young Designers' Exhibition (YODEX)","lat":25.033,"lng":121.5654,"map":true,"title":"","type":"Exhibition","work":"Blood Mirror"},{"city":"Osaka","country":"Japan","date":"2025-12-07","description":"AWARD · 1st Place, International Students Creative Award, Japan","image":"/awards/isca-cats.webp","image_alt":"My cats","lat":35.6762,"lng":139.6503,"map":true,"title":"","type":"Award","work":"Blood Mirror"},{"city":"Osaka","country":"Japan","date":"2025-12-07","description":"FILM SCREENING · International Students Creative Award, Japan","image":"/awards/isca-1.jpg","image_alt":"International Students Creative Award ceremony","lat":40.6762,"lng":141.6503,"map":true,"title":"","type":"Screening","work":"Blood Mirror"},{"city":"Amsterdam","country":"Netherlands","date":"2025-09-20","description":"TALK · Blender Conference, Netherlands","image":"/awards/bcon2025-og.webp","image_alt":"Blender Conference 2025","image_caption":"BlenderCon 2025. Photo credit: @venya.ventures","lat":52.3676,"lng":4.9041,"map":true,"title":"","type":"Talk","work":"The Making of Mirror"}];
+
+  const mapSettings = {"land_color":"#DCEAF2","ocean_color":"#FFFFFF","subtitle":"","title":"Where My Work Has Traveled"};
+
+  const landURL = "/data/ne_110m_land.geojson";
+
+
+  
+  
+  
+
+  function initScreeningMaps() {
+
+    document.querySelectorAll(".screening-map-wrapper").forEach(wrapper => {
+
+      const mapElement =
+        wrapper.querySelector(".screening-map-canvas");
+
+      if (!mapElement || !window.L) return;
+
+      
+
+      if (mapElement._screeningMap) {
+        mapElement._screeningMap.invalidateSize();
+        return;
+      }
+
+      
+      
+      
+
+      const map = L.map(mapElement, {
+        scrollWheelZoom: false,
+        worldCopyJump: true,
+        zoomControl: true
+      }).setView([25, 10], 2);
+
+      mapElement._screeningMap = map;
+
+      
+      
+      
+
+      const oceanColor =
+        mapSettings.ocean_color || "#FFFFFF";
+
+      mapElement.style.backgroundColor = oceanColor;
+
+      
+      
+      
+
+      map.createPane("landPane");
+      map.getPane("landPane").style.zIndex = 200;
+
+      
+      
+      
+
+      const gradientSVG = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="512" height="512">
+          <defs>
+            <linearGradient id="dreamyBlue"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2446A8"/>
+              <stop offset="25%" stop-color="#315AC5"/>
+              <stop offset="50%" stop-color="#416FD1"/>
+              <stop offset="75%" stop-color="#668BDE"/>
+              <stop offset="100%" stop-color="#91A9E8"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512"
+                fill="url(#dreamyBlue)"/>
+        </svg>
+      `;
+
+      const gradientURL = URL.createObjectURL(
+        new Blob(
+          [gradientSVG],
+          { type: "image/svg+xml" }
+        )
+      );
+
+      
+      
+      
+
+      fetch(landURL)
+        .then(response => {
+
+          if (!response.ok) {
+            throw new Error("GeoJSON loading failed");
+          }
+
+          return response.json();
+
+        })
+        .then(data => {
+
+          if (!mapElement.isConnected) return;
+
+          
+
+          const gradientImage = new Image();
+
+          gradientImage.onload = function () {
+
+            if (!mapElement.isConnected) return;
+
+            
+            
+
+            const canvas = document.createElement("canvas");
+            canvas.width = 512;
+            canvas.height = 512;
+
+            const context = canvas.getContext("2d");
+
+            context.drawImage(
+              gradientImage,
+              0,
+              0,
+              512,
+              512
+            );
+
+            const gradientPattern =
+              context.createPattern(canvas, "no-repeat");
+
+            L.geoJSON(data, {
+
+              pane: "landPane",
+
+              interactive: false,
+
+              style: {
+
+                fillColor: "#416FD1",
+
+                fillOpacity: 1,
+
+                color: "#416FD1",
+
+                opacity: 0,
+
+                weight: 0
+
+              }
+
+            }).eachLayer(layer => {
+
+              
+              
+
+              layer.setStyle({
+                fillColor: "#416FD1",
+                fillOpacity: 1
+              });
+
+              layer.addTo(map);
+
+            });
+
+            map.invalidateSize();
+
+          };
+
+          gradientImage.onerror = function () {
+
+            console.warn("Gradient image failed to load.");
+
+          };
+
+          gradientImage.src = gradientURL;
+
+        })
+        .catch(error => {
+
+          console.error("Land map error:", error);
+
+        });
+
+      
+      
+      
+
+const colors = {
+  Screening: "#FFE500",
+  Exhibition: "#FF8C32",
+  Award: "#F28F91",
+  Research: "#B9A7F5",
+  Talk: "#65D6D0"
+};
+
+      
+      
+      
+
+      const events = (allEvents || []).filter(event =>
+        event.map === true &&
+        Number.isFinite(Number(event.lat)) &&
+        Number.isFinite(Number(event.lng))
+      );
+
+      let markers = [];
+
+      
+      
+      
+
+      function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[char]);
+
+      }
+
+      
+      
+      
+
+      function formatEventDate(date) {
+
+        if (!date) return "";
+
+        const parsedDate =
+          new Date(date + "T12:00:00");
+
+        if (Number.isNaN(parsedDate.getTime())) {
+          return "";
+        }
+
+        return parsedDate.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          timeZone: "UTC"
+        });
+
+      }
+
+      
+      
+      
+
+      function createStarIcon(color) {
+
+        return L.divIcon({
+
+          className: "screening-star-marker",
+
+          html: `
+            <div
+              class="screening-star"
+              style="color: ${color};"
+              aria-hidden="true"
+            >★</div>
+          `,
+
+          iconSize: [26, 26],
+
+          iconAnchor: [13, 13],
+
+          popupAnchor: [0, -12]
+
+        });
+
+      }
+
+      
+      
+      
+
+      function renderMarkers(filter) {
+
+        markers.forEach(marker => {
+          map.removeLayer(marker);
+        });
+
+        markers = [];
+
+        const filtered = events.filter(event =>
+          filter === "All" || event.type === filter
+        );
+
+        filtered.forEach(event => {
+
+          const color =
+            colors[event.type] || "#CFC6DC";
+
+          const marker = L.marker(
+            [
+              Number(event.lat),
+              Number(event.lng)
+            ],
+            {
+              icon: createStarIcon(color),
+              interactive: true,
+              bubblingMouseEvents: false
+            }
+          );
+
+          
+          
+          
+
+          let link = "";
+
+          if (event.url) {
+
+            try {
+
+              const url = new URL(
+                event.url,
+                window.location.origin
+              );
+
+              if (["http:", "https:"].includes(url.protocol)) {
+
+                link = `
+                  <a href="${escapeHTML(url.href)}"
+                     target="_blank"
+                     rel="noopener noreferrer">
+                    View event ↗
+                  </a>
+                `;
+
+              }
+
+            } catch (error) {
+
+              console.warn("Invalid URL:", event.url);
+
+            }
+
+          }
+
+          
+          
+          
+          
+
+          const popup = `
+            <div class="map-event-popup">
+
+              <div class="popup-category">
+                ${escapeHTML(event.type || "")}
+              </div>
+
+              <h3>
+                ${escapeHTML(event.description || "")}
+              </h3>
+
+              <p>
+                <strong>
+                  ${escapeHTML(event.work || "")}
+                </strong>
+              </p>
+
+              <p>
+                ${escapeHTML(event.city || "")}${event.city && event.country ? ", " : ""}
+                ${escapeHTML(event.country || "")}
+              </p>
+
+              <p>
+                ${escapeHTML(
+                  event.date
+                    ? new Date(event.date + "T12:00:00").toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        timeZone: "UTC"
+                      })
+                    : ""
+                )}
+              </p>
+
+              ${link}
+
+            </div>
+          `;
+
+          marker.bindPopup(popup);
+
+          marker.addTo(map);
+
+          markers.push(marker);
+
+        });
+
+        
+        
+        
+
+        const countElement =
+          wrapper.querySelector(".map-count");
+
+        if (countElement) {
+          countElement.textContent =
+            `${filtered.length} events`;
+        }
+
+      }
+
+      
+      
+      
+
+      renderMarkers("All");
+
+      
+      
+      
+
+      wrapper.querySelectorAll(".map-filter").forEach(button => {
+
+        if (button.dataset.mapBound === "true") return;
+
+        button.dataset.mapBound = "true";
+
+        button.addEventListener("click", function () {
+
+          wrapper.querySelectorAll(".map-filter").forEach(item => {
+            item.classList.remove("active");
+          });
+
+          this.classList.add("active");
+
+          renderMarkers(this.dataset.filter);
+
+        });
+
+      });
+
+      
+      
+      
+
+      requestAnimationFrame(() => {
+        map.invalidateSize();
+      });
+
+      setTimeout(() => {
+        map.invalidateSize();
+      }, 300);
+
+    });
+
+  }
+
+  
+  
+  
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", initScreeningMaps, {
+      once: true
+    });
+
+  } else {
+
+    initScreeningMaps();
+
+  }
+
+  window.addEventListener("pageshow", initScreeningMaps);
+
+})();
+
+</script>
+
+
+  </div>
+  
+
+  
+</div>
+
+    </div>
+  </section>
+
+  
+  
+  
+
+  
+
+  
+
+  
+
+  
 
   
 
@@ -502,6 +1358,7 @@
 
 
 
+
 <div class="row">
 
   
@@ -523,6 +1380,108 @@
         <article
           class="news-card"
           data-news-index="0"
+          role="button"
+          tabindex="0"
+          aria-label="Read more about "
+        >
+
+          
+          
+            <div
+              class="news-image-wrapper"
+              
+            >
+              <img
+                src="/ani/NARAKA-2.webp"
+                class="news-image"
+                alt="La Boheme Cinema International Film Festival 2026"
+                loading="lazy"
+              >
+            </div>
+          
+
+          
+          <div class="news-card-body">
+
+            
+              <div class="news-date">
+                December 2026
+              </div>
+            
+
+            
+
+            
+              <div class="news-description">
+                FILM SCREENING · La Boheme Cinema International Film Festival, Moscow, Russia
+              </div>
+            
+
+          </div>
+
+          
+          <script type="application/json" class="news-detail-data">
+            {"caption":"","date":"December 2026","description":"FILM SCREENING · La Boheme Cinema International Film Festival 2026, Moscow, Russia","image":"/ani/NARAKA-2.webp","imageAlt":"La Boheme Cinema International Film Festival 2026","title":"","url":""}
+          </script>
+
+        </article>
+
+      
+
+        <article
+          class="news-card"
+          data-news-index="1"
+          role="button"
+          tabindex="0"
+          aria-label="Read more about "
+        >
+
+          
+          
+            <div
+              class="news-image-wrapper"
+              
+            >
+              <img
+                src="/ani/NARAKA-1.webp"
+                class="news-image"
+                alt="Miami Beach Cinema Festival"
+                loading="lazy"
+              >
+            </div>
+          
+
+          
+          <div class="news-card-body">
+
+            
+              <div class="news-date">
+                November 2026
+              </div>
+            
+
+            
+
+            
+              <div class="news-description">
+                FILM SCREENING · Miami Beach Cinema Festival, Miami, FL
+              </div>
+            
+
+          </div>
+
+          
+          <script type="application/json" class="news-detail-data">
+            {"caption":"","date":"November 2026","description":"FILM SCREENING · Miami Beach Cinema Festival, Miami, FL","image":"/ani/NARAKA-1.webp","imageAlt":"Miami Beach Cinema Festival","title":"","url":""}
+          </script>
+
+        </article>
+
+      
+
+        <article
+          class="news-card"
+          data-news-index="2"
           role="button"
           tabindex="0"
           aria-label="Read more about "
@@ -573,7 +1532,7 @@
 
         <article
           class="news-card"
-          data-news-index="1"
+          data-news-index="3"
           role="button"
           tabindex="0"
           aria-label="Read more about "
@@ -607,7 +1566,7 @@
 
             
               <div class="news-description">
-                SCREENING · 3º Itaicine - Festival Internacional de Animação de Itaiópolis, Brazil
+                FILM SCREENING · 3º Itaicine - Festival Internacional de Animação de Itaiópolis, Brazil
               </div>
             
 
@@ -615,7 +1574,7 @@
 
           
           <script type="application/json" class="news-detail-data">
-            {"caption":"","date":"October 2026","description":"SCREENING · 3º Itaicine - Festival Internacional de Animação de Itaiópolis, Brazil","image":"/awards/blood-mirror-poster.jpg","imageAlt":"Itaicine","title":"","url":""}
+            {"caption":"","date":"October 2026","description":"FILM SCREENING · 3º Itaicine - Festival Internacional de Animação de Itaiópolis, Brazil","image":"/awards/blood-mirror-poster.jpg","imageAlt":"Itaicine","title":"","url":""}
           </script>
 
         </article>
@@ -624,7 +1583,58 @@
 
         <article
           class="news-card"
-          data-news-index="2"
+          data-news-index="4"
+          role="button"
+          tabindex="0"
+          aria-label="Read more about "
+        >
+
+          
+          
+            <div
+              class="news-image-wrapper"
+              
+            >
+              <img
+                src="/awards/yodex.jpg"
+                class="news-image"
+                alt="Young Designers&#39; Exhibition (YODEX)"
+                loading="lazy"
+              >
+            </div>
+          
+
+          
+          <div class="news-card-body">
+
+            
+              <div class="news-date">
+                May 2026
+              </div>
+            
+
+            
+
+            
+              <div class="news-description">
+                EXHIBITION · Young Designers&rsquo; Exhibition (YODEX), Taipei, Taiwan
+              </div>
+            
+
+          </div>
+
+          
+          <script type="application/json" class="news-detail-data">
+            {"caption":"","date":"May 2026","description":"EXHIBITION · Young Designers' Exhibition (YODEX), Taipei, Taiwan","image":"/awards/yodex.jpg","imageAlt":"Young Designers' Exhibition (YODEX)","title":"","url":""}
+          </script>
+
+        </article>
+
+      
+
+        <article
+          class="news-card"
+          data-news-index="5"
           role="button"
           tabindex="0"
           aria-label="Read more about "
@@ -675,7 +1685,7 @@
 
         <article
           class="news-card"
-          data-news-index="3"
+          data-news-index="6"
           role="button"
           tabindex="0"
           aria-label="Read more about "
@@ -709,7 +1719,7 @@
 
             
               <div class="news-description">
-                SCREENING · International Students Creative Award, Japan
+                FILM SCREENING · International Students Creative Award, Japan
               </div>
             
 
@@ -717,7 +1727,7 @@
 
           
           <script type="application/json" class="news-detail-data">
-            {"caption":"","date":"December 2025","description":"SCREENING · International Students Creative Award, Japan","image":"/awards/isca-1.jpg","imageAlt":"International Students Creative Award ceremony","title":"","url":""}
+            {"caption":"","date":"December 2025","description":"FILM SCREENING · International Students Creative Award, Japan","image":"/awards/isca-1.jpg","imageAlt":"International Students Creative Award ceremony","title":"","url":""}
           </script>
 
         </article>
@@ -726,7 +1736,7 @@
 
         <article
           class="news-card"
-          data-news-index="4"
+          data-news-index="7"
           role="button"
           tabindex="0"
           aria-label="Read more about "
